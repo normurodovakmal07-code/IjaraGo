@@ -1,53 +1,167 @@
 <!doctype html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IjaraGo — kerakli buyumni ijaraga toping yoki o‘z buyumingizni ijaraga bering."><title>IjaraGo — buyumlar ijarasi</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--ink:#18251f;--muted:#66756d;--green:#147a4b;--green2:#0e603a;--pale:#eaf5ee;--line:#e0e9e3;--bg:#f6f9f7;--white:#fff;--red:#b42318;--gold:#a66b00}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}button:hover{background:var(--green2)}button:disabled{opacity:.5;cursor:wait}.secondary{background:#edf3ef;color:var(--ink)}.danger{background:#fff0ef;color:var(--red)}.small{padding:7px 10px;font-size:13px}.wrap{max-width:1160px;margin:auto;padding:0 20px}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;font-size:25px;letter-spacing:-1px;color:var(--green)}.brand span{color:#26372e}.navright{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.navright .muted{max-width:180px;overflow:hidden;text-overflow:ellipsis}.hero{margin:26px 0 20px;padding:34px;border-radius:24px;background:linear-gradient(120deg,#dff2e5,#f0f7f2);display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 10px;letter-spacing:-1.4px}.hero p{margin:0;color:#53665a;max-width:560px}.hero .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--green);background:#fff;padding:6px 10px;border-radius:99px;margin-bottom:12px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:20px 0}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #152d1d08}.card img{width:100%;height:175px;object-fit:cover;background:#e9efeb}.cardbody{padding:14px}.card h3{margin:7px 0;font-size:18px}.muted{color:var(--muted);font-size:13px}.price{font-weight:850;color:var(--green);margin:9px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}.panel h2{font-size:20px;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}.hidden{display:none!important}.tabs{display:flex;gap:7px;overflow:auto;margin:20px 0 12px;padding-bottom:4px}.tab{white-space:nowrap;background:#eaf1ec;color:#294236}.tab.active{background:var(--green);color:white}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;background:white}.status{font-size:13px;color:var(--muted);margin-top:9px;min-height:18px}.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:#edf4ef;color:#276344;font-weight:700}.pill.warn{background:#fff4dc;color:#865600}.pill.bad{background:#ffefee;color:#a52b24}.list{display:grid;gap:10px}.listrow{padding:14px;border:1px solid var(--line);border-radius:13px;background:white}.listrow h3{margin:0 0 5px;font-size:16px}.msgbox{max-height:280px;overflow:auto;background:#f6f9f7;padding:12px;border-radius:12px;margin:10px 0}.bubble{padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:7px 0;max-width:85%}.bubble.mine{margin-left:auto;background:#eaf5ee}.modalbg{position:fixed;inset:0;background:#101b16a8;z-index:10;display:grid;place-items:center;padding:16px}.modal{background:white;border-radius:18px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 12px}.notice{background:#fff8e8;border:1px solid #f0dfb4;padding:12px 14px;border-radius:12px;font-size:13px;color:#75510b;margin:12px 0}@media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}.hero{display:block;padding:25px}.hero button{margin-top:18px}.nav{align-items:flex-start;padding-top:12px;padding-bottom:12px}.navright{justify-content:flex-end}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:480px){.toolbar{grid-template-columns:1fr}.nav{display:block}.navright{margin-top:10px;justify-content:flex-start}.wrap{padding:0 13px}}
-</style></head><body>
-<header class="top"><div class="wrap nav"><div class="brand">Ijara<span>Go</span></div><div class="navright"><span id="who" class="muted">Mehmon</span><button id="authOpen" class="secondary">Kirish</button><button id="logout" class="secondary hidden">Chiqish</button><button id="newListing">+ E’lon</button></div></div></header>
-<main class="wrap"><section class="hero"><div><span class="tag">IJARA • TEJAMKORLIK • QULAYLIK</span><h1>Kerakli buyum — kerakli vaqtda.</h1><p>O‘zingizga kerakli buyumni toping yoki foydalanmayotgan narsangizni boshqalarga ijaraga bering.</p></div><button id="heroAdd">E’lon joylash</button></section>
-<div id="setupNotice" class="notice hidden">Sayt bazaga ulanmagan. SETUP.md qo‘llanmasidagi Supabase sozlamalarini bajaring.</div>
-<section id="authPanel" class="panel hidden"><div class="row between"><h2 id="authHeading">Hisobga kirish</h2><button id="authClose" class="secondary small">Yopish</button></div><div class="formgrid"><input id="email" type="email" placeholder="Email manzil"><input id="password" type="password" placeholder="Parol (kamida 8 belgi)"></div><div class="row" style="margin-top:12px"><button id="signIn">Kirish</button><button id="signUp" class="secondary">Ro‘yxatdan o‘tish</button><button id="resetPass" class="secondary">Parolni tiklash</button></div><div id="authMsg" class="status"></div></section>
-<div class="toolbar"><input id="search" placeholder="Buyum, tavsif yoki hudud bo‘yicha qidirish"><select id="category"><option value="">Barcha kategoriyalar</option><option>Elektronika</option><option>Uy-ro‘zg‘or</option><option>Asbob-uskunalar</option><option>Sport va sayohat</option><option>Tadbir jihozlari</option><option>Transport</option><option>Boshqa</option></select><select id="region"><option value="">Barcha hududlar</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Surxondaryo</option><option>Samarqand</option><option>Buxoro</option><option>Farg‘ona</option><option>Andijon</option><option>Namangan</option><option>Qashqadaryo</option><option>Xorazm</option><option>Navoiy</option><option>Jizzax</option><option>Sirdaryo</option><option>Qoraqalpog‘iston</option></select><select id="sort"><option value="new">Avval yangilari</option><option value="cheap">Arzonidan</option><option value="expensive">Qimmatidan</option></select></div>
-<div class="tabs" id="tabs"><button class="tab active" data-tab="market">E’lonlar</button><button class="tab" data-tab="mine">Mening e’lonlarim</button><button class="tab" data-tab="requests">Ijara so‘rovlari</button><button class="tab" data-tab="messages">Xabarlar</button><button class="tab" data-tab="admin">Admin</button></div>
-<section id="market"><div id="cards" class="grid"></div><div id="empty" class="empty hidden">Hozircha e’lonlar topilmadi.</div></section>
-<section id="mine" class="hidden"><div class="panel"><h2>Mening e’lonlarim</h2><div id="myListings" class="list"></div></div></section>
-<section id="requests" class="hidden"><div class="panel"><h2>Ijara so‘rovlari</h2><div id="requestList" class="list"></div></div></section>
-<section id="messages" class="hidden"><div class="panel"><h2>Muloqot</h2><div id="messageList" class="list"></div></div></section>
-<section id="admin" class="hidden"><div class="panel"><h2>Moderatsiya paneli</h2><p class="muted">Faqat admin huquqiga ega foydalanuvchilar uchun.</p><div id="adminList" class="list"></div></div></section>
-<section id="listingPanel" class="panel hidden"><div class="row between"><h2 id="listingHeading">Yangi e’lon</h2><button id="listingClose" class="secondary small">Yopish</button></div><div class="formgrid"><input id="lTitle" placeholder="Buyum nomi *"><select id="lCategory"><option>Elektronika</option><option>Uy-ro‘zg‘or</option><option>Asbob-uskunalar</option><option>Sport va sayohat</option><option>Tadbir jihozlari</option><option>Transport</option><option>Boshqa</option></select><input id="lPrice" type="number" min="0" placeholder="Narxi (so‘m / kun) *"><select id="lRegion"><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Surxondaryo</option><option>Samarqand</option><option>Buxoro</option><option>Farg‘ona</option><option>Andijon</option><option>Namangan</option><option>Qashqadaryo</option><option>Xorazm</option><option>Navoiy</option><option>Jizzax</option><option>Sirdaryo</option><option>Qoraqalpog‘iston</option></select><input id="lCity" placeholder="Tuman / shahar"><input id="lContact" placeholder="Aloqa telefoni (ixtiyoriy)"><textarea id="lDesc" class="wide" placeholder="Buyum holati, shartlari va tavsifi *"></textarea><label class="wide muted">Buyum rasmi (JPEG, PNG yoki WebP, 5 MB gacha)<input id="lPhoto" type="file" accept="image/jpeg,image/png,image/webp" style="margin-top:7px"></label><div class="wide row"><button id="saveListing">E’lonni joylash</button><button id="cancelListing" class="secondary">Bekor qilish</button></div></div><div id="listingMsg" class="status"></div></section>
-<div id="modalRoot"></div><div id="globalMsg" class="status"></div></main><footer>IjaraGo © 2026 · Buyumlarni ijaraga olish va berish platformasi</footer>
-<script>
-// Render Static Site + Supabase. Faqat anon/publishable key ishlating; service_role brauzerga qo'yilmaydi.
-const SUPABASE_URL='YOUR_SUPABASE_URL'; const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
-const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');
-const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;const $=id=>document.getElementById(id);let user=null,profile=null,allListings=[],editId=null,activeTab='market',selectedRequest=null;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const show=(id,v)=>$(id).classList.toggle('hidden',!v);const say=(id,t)=>$(id).textContent=t;const money=n=>Number(n||0).toLocaleString('uz-UZ')+' so‘m / kun';
-function requireLogin(){if(!user){show('authPanel',true);say('authMsg','Bu amal uchun avval hisobingizga kiring.');return false}return true}
-function setTab(tab){activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['market','mine','requests','messages','admin'].forEach(x=>show(x,x===tab));if(tab==='mine')loadMine();if(tab==='requests')loadRequests();if(tab==='messages')loadMessages();if(tab==='admin')loadAdmin()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-async function refreshAuth(){if(!db)return;const {data}=await db.auth.getSession();user=data.session?.user||null;profile=null;if(user){const p=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();profile=p.data||null} $('who').textContent=user?(profile?.full_name||user.email):'Mehmon';show('authOpen',!user);show('logout',!!user);document.querySelector('[data-tab="admin"]').classList.toggle('hidden',profile?.role!=='admin')}
-async function loadListings(){if(!db){show('setupNotice',true);return}const {data,error}=await db.from('listings').select('id,user_id,title,category,price,region,city,description,image_url,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(200);if(error){say('globalMsg','E’lonlar yuklanmadi: '+error.message);return}allListings=data||[];renderCards()}
-function renderCards(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value,region=$('region').value,sort=$('sort').value;let a=allListings.filter(x=>(!cat||x.category===cat)&&(!region||x.region===region)&&(`${x.title} ${x.description||''} ${x.city||''} ${x.region||''}`).toLowerCase().includes(q));if(sort==='cheap')a.sort((x,y)=>x.price-y.price);if(sort==='expensive')a.sort((x,y)=>y.price-x.price);$('cards').innerHTML=a.map(x=>`<article class="card"><img loading="lazy" src="${esc(x.image_url||'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700')}" alt="${esc(x.title)}"><div class="cardbody"><div class="muted">${esc(x.category)} · ${esc(x.region)}${x.city?' · '+esc(x.city):''}</div><h3>${esc(x.title)}</h3><div class="muted">${esc(x.description||'').slice(0,135)}</div><div class="price">${money(x.price)}</div><div class="row"><button class="small" onclick="openRequest(${x.id})">Ijara so‘rash</button><button class="small secondary" onclick="reportListing(${x.id})">Shikoyat</button></div></div></article>`).join('');show('empty',a.length===0)}
-async function auth(action){if(!db)return;const email=$('email').value.trim(),password=$('password').value;if(!email)return say('authMsg','Email kiriting.');let r;if(action==='up'){if(password.length<8)return say('authMsg','Parol kamida 8 belgidan iborat bo‘lsin.');r=await db.auth.signUp({email,password,options:{data:{full_name:email.split('@')[0]}}});say('authMsg',r.error?.message||'Ro‘yxatdan o‘tish bajarildi. Email tasdiqlash xatini tekshiring.')}else if(action==='in'){r=await db.auth.signInWithPassword({email,password});say('authMsg',r.error?.message||'Tizimga kirdingiz.');if(!r.error){show('authPanel',false);await refreshAuth()}}else{r=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});say('authMsg',r.error?.message||'Parolni tiklash havolasi emailingizga yuborildi.')}}
-$('authOpen').onclick=()=>show('authPanel',true);$('authClose').onclick=()=>show('authPanel',false);$('signIn').onclick=()=>auth('in');$('signUp').onclick=()=>auth('up');$('resetPass').onclick=()=>auth('reset');$('logout').onclick=async()=>{await db?.auth.signOut();await refreshAuth();setTab('market')};
-function openListing(id=null){if(!requireLogin())return;editId=id;const x=id?allListings.find(z=>z.id===id):null;$('listingHeading').textContent=x?'E’lonni tahrirlash':'Yangi e’lon';$('lTitle').value=x?.title||'';$('lCategory').value=x?.category||'Elektronika';$('lPrice').value=x?.price??'';$('lRegion').value=x?.region||'Toshkent shahri';$('lCity').value=x?.city||'';$('lContact').value='';$('lDesc').value=x?.description||'';$('lPhoto').value='';say('listingMsg','');show('listingPanel',true);$('listingPanel').scrollIntoView({behavior:'smooth'})}
-$('newListing').onclick=$('heroAdd').onclick=()=>openListing();$('listingClose').onclick=$('cancelListing').onclick=()=>show('listingPanel',false);
-$('saveListing').onclick=async()=>{if(!requireLogin())return;const title=$('lTitle').value.trim(),desc=$('lDesc').value.trim(),price=Number($('lPrice').value),file=$('lPhoto').files[0];if(!title||!desc||!Number.isFinite(price)||price<0)return say('listingMsg','Nom, tavsif va to‘g‘ri narxni kiriting.');if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024))return say('listingMsg','Rasm JPEG/PNG/WebP va 5 MB dan kichik bo‘lishi kerak.');$('saveListing').disabled=true;say('listingMsg','Saqlanmoqda...');try{let image_url=allListings.find(x=>x.id===editId)?.image_url||null;if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=`${user.id}/${crypto.randomUUID()}.${ext}`;const up=await db.storage.from('listing-images').upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;image_url=db.storage.from('listing-images').getPublicUrl(path).data.publicUrl}const payload={user_id:user.id,title,category:$('lCategory').value,price,region:$('lRegion').value,city:$('lCity').value.trim(),description:desc,image_url,status:'published'};const result=editId?await db.from('listings').update(payload).eq('id',editId):await db.from('listings').insert(payload);if(result.error)throw result.error;say('listingMsg','E’lon saqlandi.');show('listingPanel',false);await loadListings();if(activeTab==='mine')loadMine()}catch(e){say('listingMsg','Xatolik: '+e.message)}finally{$('saveListing').disabled=false}};
-async function loadMine(){if(!user){$('myListings').innerHTML='<div class="empty">E’lonlaringizni ko‘rish uchun tizimga kiring.</div>';return}const {data,error}=await db.from('listings').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error)return $('myListings').textContent=error.message;$('myListings').innerHTML=(data||[]).map(x=>`<div class="listrow"><div class="row between"><div><h3>${esc(x.title)}</h3><div class="muted">${esc(x.category)} · ${money(x.price)} · ${esc(x.status)}</div></div><div class="row"><button class="small secondary" onclick="editListing(${x.id})">Tahrirlash</button><button class="small danger" onclick="deleteListing(${x.id})">O‘chirish</button></div></div></div>`).join('')||'<div class="empty">Sizda hali e’lon yo‘q.</div>'}
-window.editListing=id=>openListing(id);window.deleteListing=async id=>{if(!confirm('E’lonni o‘chirishni tasdiqlaysizmi?'))return;const {error}=await db.from('listings').delete().eq('id',id);say('globalMsg',error?.message||'E’lon o‘chirildi.');await loadListings();loadMine()};
-window.openRequest=async id=>{if(!requireLogin())return;const x=allListings.find(z=>z.id===id);if(!x||x.user_id===user.id)return alert('O‘zingizning e’loningizga so‘rov yubora olmaysiz.');$('modalRoot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)this.remove()"><div class="modal"><h2>Ijara so‘rovi</h2><p><b>${esc(x.title)}</b> · ${money(x.price)}</p><label>Boshlanish sanasi<input id="rStart" type="date" min="${new Date().toISOString().slice(0,10)}"></label><label style="display:block;margin-top:10px">Necha kun? <input id="rDays" type="number" min="1" max="90" value="1"></label><label style="display:block;margin-top:10px">Izoh<textarea id="rNote" placeholder="Qo‘shimcha ma’lumot (ixtiyoriy)"></textarea></label><div class="row" style="margin-top:14px"><button onclick="sendRequest(${id})">So‘rov yuborish</button><button class="secondary" onclick="document.getElementById('modalRoot').innerHTML=''">Bekor qilish</button></div><div id="rMsg" class="status"></div></div></div>`};
-window.sendRequest=async id=>{const start=$('rStart').value,days=Number($('rDays').value);if(!start||days<1||days>90)return say('rMsg','Sana va 1–90 kun oralig‘ini kiriting.');const {error}=await db.from('rental_requests').insert({listing_id:id,renter_id:user.id,start_date:start,duration_days:days,note:$('rNote').value.trim()});say('rMsg',error?.message||'So‘rov yuborildi.');if(!error)setTimeout(()=>$('modalRoot').innerHTML='',900)};
-async function loadRequests(){if(!user){$('requestList').innerHTML='<div class="empty">So‘rovlarni ko‘rish uchun tizimga kiring.</div>';return}const {data,error}=await db.from('rental_requests').select('*, listings(title,price,user_id)').order('created_at',{ascending:false});if(error)return $('requestList').textContent=error.message;const rows=(data||[]).filter(x=>x.renter_id===user.id||x.listings?.user_id===user.id);$('requestList').innerHTML=rows.map(x=>`<div class="listrow"><div class="row between"><div><h3>${esc(x.listings?.title||'E’lon')}</h3><div class="muted">${esc(x.start_date)} · ${x.duration_days} kun · ${esc(x.status)}</div><div class="muted">${esc(x.note||'')}</div></div>${x.listings?.user_id===user.id?`<div class="row"><button class="small" onclick="changeRequest(${x.id},'accepted')">Qabul qilish</button><button class="small danger" onclick="changeRequest(${x.id},'rejected')">Rad etish</button></div>`:(['accepted','completed'].includes(x.status)?`<button class="small secondary" onclick="reviewListing(${x.listing_id},${x.listings?.user_id})">Baholash</button>`:'')}</div></div>`).join('')||'<div class="empty">Hozircha ijara so‘rovlari yo‘q.</div>'}
-window.changeRequest=async(id,status)=>{const {error}=await db.from('rental_requests').update({status}).eq('id',id);say('globalMsg',error?.message||'So‘rov holati yangilandi.');loadRequests();loadMessages()};
-window.reviewListing=(listing_id,reviewee_id)=>{$('modalRoot').innerHTML=`<div class="modalbg"><div class="modal"><h2>Foydalanuvchini baholash</h2><label>Reyting<select id="reviewRating"><option value="5">5 — A’lo</option><option value="4">4 — Yaxshi</option><option value="3">3 — O‘rtacha</option><option value="2">2 — Yomon</option><option value="1">1 — Juda yomon</option></select></label><textarea id="reviewComment" placeholder="Izoh (ixtiyoriy)" style="margin-top:10px"></textarea><div class="row" style="margin-top:12px"><button onclick="submitReview(${listing_id},'${reviewee_id}')">Yuborish</button><button class="secondary" onclick="document.getElementById('modalRoot').innerHTML=''">Bekor qilish</button></div><div id="reviewMsg" class="status"></div></div></div>`};
-window.submitReview=async(listing_id,reviewee_id)=>{const {error}=await db.from('reviews').insert({listing_id,reviewer_id:user.id,reviewee_id,rating:Number($('reviewRating').value),comment:$('reviewComment').value.trim()});say('reviewMsg',error?.message||'Bahoyingiz saqlandi.');if(!error)setTimeout(()=>$('modalRoot').innerHTML='',900)};
-async function loadMessages(){if(!user){$('messageList').innerHTML='<div class="empty">Xabarlar uchun tizimga kiring.</div>';return}const {data,error}=await db.from('conversations').select('id,listing_id,created_at,listings(title)').or(`owner_id.eq.${user.id},renter_id.eq.${user.id}`).order('created_at',{ascending:false});if(error)return $('messageList').textContent=error.message;$('messageList').innerHTML=(data||[]).map(c=>`<div class="listrow row between"><div><h3>${esc(c.listings?.title||'Ijara bo‘yicha suhbat')}</h3><div class="muted">Suhbat</div></div><button class="small" onclick="openChat('${c.id}')">Ochish</button></div>`).join('')||'<div class="empty">Hozircha suhbat yo‘q. Ijara so‘rovi yuborilgach suhbat ochilishi mumkin.</div>'}
-window.openChat=async id=>{const {data}=await db.from('messages').select('*').eq('conversation_id',id).order('created_at');$('modalRoot').innerHTML=`<div class="modalbg"><div class="modal"><h2>Suhbat</h2><div class="msgbox" id="chatBox">${(data||[]).map(m=>`<div class="bubble ${m.sender_id===user.id?'mine':''}">${esc(m.body)}</div>`).join('')}</div><textarea id="chatText" placeholder="Xabar yozing"></textarea><div class="row" style="margin-top:10px"><button onclick="sendChat('${id}')">Yuborish</button><button class="secondary" onclick="document.getElementById('modalRoot').innerHTML=''">Yopish</button></div></div></div>`};
-window.sendChat=async id=>{const body=$('chatText').value.trim();if(!body)return;const {error}=await db.from('messages').insert({conversation_id:id,sender_id:user.id,body});if(error)return alert(error.message);openChat(id)};
-window.reportListing=async id=>{if(!requireLogin())return;const reason=prompt('Shikoyat sababini yozing:');if(!reason)return;const {error}=await db.from('reports').insert({listing_id:id,reporter_id:user.id,reason});alert(error?.message||'Shikoyat yuborildi.')};
-async function loadAdmin(){if(profile?.role!=='admin'){$('adminList').innerHTML='<div class="empty">Bu bo‘lim faqat administrator uchun.</div>';return}const {data,error}=await db.from('reports').select('*, listings(title)').eq('status','open').order('created_at',{ascending:false});if(error)return $('adminList').textContent=error.message;$('adminList').innerHTML=(data||[]).map(r=>`<div class="listrow row between"><div><h3>${esc(r.listings?.title||'E’lon')}</h3><div class="muted">${esc(r.reason)}</div></div><div class="row"><button class="small danger" onclick="hideReported(${r.listing_id})">E’lonni yashirish</button><button class="small" onclick="closeReport(${r.id})">Ko‘rib chiqildi</button></div></div>`).join('')||'<div class="empty">Ochiq shikoyatlar yo‘q.</div>'}
-window.closeReport=async id=>{const {error}=await db.from('reports').update({status:'reviewed'}).eq('id',id);say('globalMsg',error?.message||'Shikoyat yopildi.');loadAdmin()};
-window.hideReported=async id=>{const {error}=await db.from('listings').update({status:'hidden'}).eq('id',id);say('globalMsg',error?.message||'E’lon yashirildi.');await loadListings();loadAdmin()};
-['search','category','region','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCards));
-if(db){(async()=>{await refreshAuth();await loadListings();if(user)setTab('market')})();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await refreshAuth();if(activeTab==='requests')loadRequests()},0))}else show('setupNotice',true);
-</script></body></html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IjaraGo</title>
+<meta name="description" content="IjaraGo: sotib olma, kerak bo‘lsa ijaraga ol. Buyumlarni ijaraga berish va olish platformasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#bosh"><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Ijara<b>Go</b></a>
+    <nav id="nav">
+      <a href="#bosh" data-v="bosh">Bosh sahifa</a>
+      <a href="#buyumlar" data-v="bosh">Buyumlar</a>
+      <a href="#buyurtmalar" data-v="buyurtmalar">Buyurtmalarim</a>
+      <a href="#admin" data-v="admin">Admin panel</a>
+    </nav>
+    <div class="actions">
+      <span class="who" id="who"></span>
+      <button class="btn ghost sm" id="authBtn">Kirish</button>
+      <button class="btn alt sm" id="addBtn">+ Buyum joylash</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- BOSH -->
+<div class="view on" id="v-bosh" style="padding-block:0">
+  <div class="hero">
+    <div>
+      <h1>Sotib olma — kerak bo‘lsa, <em>ijaraga ol!</em></h1>
+      <p class="lead">Qo‘shnining dreli, do‘stingning kamerasi, yaqin atrofdagi velosiped. IjaraGo buyumi bor odam bilan vaqtincha kerak bo‘lgan odamni bog‘laydi.</p>
+      <form class="search" id="heroSearch">
+        <input id="hq" type="text" placeholder="Nima kerak? Masalan: drel, kamera" aria-label="Qidiruv">
+        <select id="hr" aria-label="Hudud"></select>
+        <button class="btn" type="submit">Qidirish</button>
+      </form>
+      <div class="stats num">
+        <div><b id="s1">0</b>faol e’lon</div>
+        <div><b>10%</b>platforma komissiyasi</div>
+        <div><b>90%</b>buyum egasiga qoladi</div>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true" id="stack"></div>
+  </div>
+
+  <section class="blk" id="buyumlar" style="padding-top:8px">
+    <div class="sec-h"><div><h2>Yaqin atrofdagi buyumlar</h2><p>Hudud, narx va toifa bo‘yicha saralang, ijara so‘rovini yuboring.</p></div></div>
+    <div class="market">
+      <aside class="filters" aria-label="Filtrlar">
+        <div class="field"><label for="fq">Qidiruv</label><input id="fq" type="text" placeholder="Buyum nomi"></div>
+        <div><label>Toifa</label><div class="chips" id="chips"></div></div>
+        <div class="field"><label for="fr">Hudud</label><select id="fr"></select></div>
+        <div><label for="fp">Narx (kuniga): <span id="fpv" class="num"></span></label><input id="fp" type="range" min="10000" max="300000" step="5000" value="300000"></div>
+        <button class="btn ghost sm" id="reset">Filtrlarni tozalash</button>
+      </aside>
+      <div style="min-width:0">
+        <div class="toolbar"><span id="count" class="note"></span>
+          <select id="sort" aria-label="Saralash"><option value="new">Yangilari</option><option value="cheap">Arzonlari</option><option value="exp">Qimmatlari</option><option value="rate">Reyting bo‘yicha</option></select></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="sec-h"><div><h2>Qanday ishlaydi?</h2><p>To‘rt qadam: joylash, topish, topshirish, yakunlash.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Buyum egasi</h3><p>Rasm, ijara narxi, manzil va mavjud vaqtni kiritadi.</p></div>
+      <div class="step"><div class="n">2</div><h3>Ijarachi</h3><p>Yaqin buyumni qidiradi, narx va shartlarni solishtiradi.</p></div>
+      <div class="step"><div class="n">3</div><h3>Topshirish</h3><p>Buyurtma tasdiqlanadi, topshirish va qaytarish qayd etiladi.</p></div>
+      <div class="step"><div class="n">4</div><h3>Yakunlash</h3><p>Buyum qaytariladi, ikki tomon sharh qoldiradi.</p></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="sec-h"><div><h2>Qanday pul ishlaydi?</h2><p>Buyumingiz bekor turmasin. Hisob-kitobni o‘zingiz sinab ko‘ring.</p></div></div>
+    <div class="earn">
+      <div class="panel calc">
+        <div class="field"><label for="cp">Ijara summasi (so‘m)</label><input id="cp" type="number" value="100000" min="0" step="1000"></div>
+        <div class="row"><span>Ijara summasi</span><b class="num" id="c1"></b></div>
+        <div class="row"><span>Platforma komissiyasi (10%)</span><b class="num" id="c2"></b></div>
+        <div class="row t"><span>Buyum egasiga qoladi</span><span class="num" id="c3"></span></div>
+        <p class="note">Bu hisob-kitob namunasi. To‘lov provayderi xarajatlari, soliqlar, qaytarishlar va boshqa xarajatlar hisobga olinmagan.</p>
+      </div>
+      <div class="panel income">
+        <h3 style="font-size:18px">Boshqa daromad manbalari</h3>
+        <div><b>Professional ijarachilar uchun oylik tarif</b><span>Ko‘p buyum ijaraga oladigan yoki beradigan foydalanuvchilar uchun.</span></div>
+        <div><b>Pullik e’lon</b><span>Buyumni ro‘yxatda yuqoriroq ko‘rsatish.</span></div>
+        <div><b>Yetkazib berish hamkorligi <span class="soon">Keyinroq</span></b><span>To‘lov, depozit va elektron shartnoma ham keyingi versiyalarda.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- JOYLASH -->
+<div class="view" id="v-joylash">
+  <h1>Buyum joylash</h1>
+  <p class="sub">Ma’lumotlarni kiriting, e’lon darhol ro‘yxatda chiqadi.</p>
+  <form class="panel form" id="newForm">
+    <div class="field full"><label for="nt">Buyum nomi</label><input id="nt" required maxlength="60" placeholder="Masalan: Bosch perforator"></div>
+    <div class="field"><label for="nc">Toifa</label><select id="nc"></select></div>
+    <div class="field"><label for="nr">Hudud / manzil</label><select id="nr"></select></div>
+    <div class="field"><label for="np">Ijara narxi (so‘m / kun)</label><input id="np" type="number" min="1000" step="1000" required placeholder="30000"></div>
+    <div class="field"><label for="nph">Rasm</label><input id="nph" type="file" accept="image/*"></div>
+    <div class="field"><label for="na">Mavjud: boshlanishi</label><input id="na" type="date" required></div>
+    <div class="field"><label for="nb">Mavjud: tugashi</label><input id="nb" type="date" required></div>
+    <div class="field full"><label for="nd">Tavsif</label><textarea id="nd" required placeholder="Holati, komplekti, topshirish joyi"></textarea></div>
+    <div class="full preview tile" id="prev"></div>
+    <div class="full"><button class="btn" type="submit">E’lonni joylash</button></div>
+  </form>
+</div>
+
+<!-- BUYURTMALAR -->
+<div class="view" id="v-buyurtmalar">
+  <h1>Buyurtmalar tarixi</h1>
+  <p class="sub">Ijara holatini kuzating. Demo uchun ikkala tomon harakatlari bir joyda.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="renter" aria-selected="true">Men ijaraga olganlarim</button>
+    <button class="tab" role="tab" data-t="owner" aria-selected="false">Mening buyumlarim so‘rovlari</button>
+  </div>
+  <div class="orders" id="orders"></div>
+</div>
+
+<!-- ADMIN -->
+<div class="view" id="v-admin">
+  <h1>Admin panel</h1>
+  <p class="sub">E’lonlar, shikoyatlar va foydalanuvchilarni boshqarish.</p>
+  <div class="kpis num" id="kpis"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" data-a="ads" aria-selected="true">E’lonlar</button>
+    <button class="tab" data-a="rep" aria-selected="false">Shikoyatlar</button>
+    <button class="tab" data-a="usr" aria-selected="false">Foydalanuvchilar</button>
+  </div>
+  <div class="tw"><table id="atable"></table></div>
+</div>
+
+<footer><span><b>IjaraGo</b> · BirgaFoydalan loyihasi prototipi</span><span>Demo ma’lumotlar. To‘lov va shartnoma hali ulanmagan.</span></footer>
+</main>
+
+<!-- modals -->
+<div class="ov" id="ovItem"><div class="modal" id="mItem" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="ovAuth"><div class="modal sm" role="dialog" aria-modal="true" aria-label="Ro‘yxatdan o‘tish">
+  <button class="x" data-close aria-label="Yopish">×</button>
+  <form class="auth" id="authForm">
+    <h2>Ro‘yxatdan o‘tish</h2>
+    <div class="field"><label for="un">Ism</label><input id="un" required placeholder="Ismingiz"></div>
+    <div class="field"><label for="ut">Telefon</label><input id="ut" required placeholder="+998 90 123 45 67" inputmode="tel"></div>
+    <div class="field"><label for="up">Parol</label><input id="up" type="password" required minlength="4"></div>
+    <button class="btn" type="submit">Hisob yaratish</button>
+    <p class="note">Prototip: ma’lumotlar serverga yuborilmaydi.</p>
+  </form></div></div>
+<div class="ov" id="ovRev"><div class="modal sm" role="dialog" aria-modal="true" aria-label="Sharh">
+  <button class="x" data-close aria-label="Yopish">×</button>
+  <form class="auth" id="revForm">
+    <h2>Sharh qoldirish</h2>
+    <div class="field"><label for="rs">Baho</label><select id="rs"><option value="5">5 — a’lo</option><option value="4">4 — yaxshi</option><option value="3">3 — o‘rtacha</option><option value="2">2 — yomon</option><option value="1">1 — juda yomon</option></select></div>
+    <div class="field"><label for="rt">Fikringiz</label><textarea id="rt" required placeholder="Ijara qanday o‘tdi?"></textarea></div>
+    <button class="btn" type="submit">Yuborish</button>
+  </form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
