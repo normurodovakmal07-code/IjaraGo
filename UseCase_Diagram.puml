@@ -1,0 +1,53 @@
+@startuml
+left to right direction
+actor "Foydalanuvchi" as User
+actor "Ijarachi" as Renter
+actor "Buyum egasi" as Owner
+actor "Administrator" as Admin
+actor "Supabase Auth/Storage" as Supabase
+Renter --|> User
+Owner --|> User
+rectangle IjaraGo {
+ usecase "Ro'yxatdan o'tish" as UC1
+ usecase "Tizimga kirish" as UC2
+ usecase "Parolni tiklash" as UC3
+ usecase "E'lonlarni ko'rish" as UC4
+ usecase "Qidirish va filtrlash" as UC5
+ usecase "E'lon joylash" as UC6
+ usecase "Rasm yuklash" as UC7
+ usecase "E'lonni tahrirlash" as UC8
+ usecase "E'lonni o'chirish" as UC9
+ usecase "Ijara so'rovi yuborish" as UC10
+ usecase "So'rov ma'lumotini tekshirish" as UC11
+ usecase "So'rovni qabul/rad etish" as UC12
+ usecase "Xabar almashish" as UC13
+ usecase "Baholash va sharh" as UC14
+ usecase "Shikoyat yuborish" as UC15
+ usecase "E'lonni moderatsiya qilish" as UC16
+ usecase "Ijara so'rovlarini ko'rish" as UC17
+}
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+Owner --> UC6
+Owner --> UC8
+Owner --> UC9
+Renter --> UC10
+Owner --> UC12
+Renter --> UC13
+Owner --> UC13
+Renter --> UC14
+User --> UC15
+Admin --> UC16
+Renter --> UC17
+Owner --> UC17
+Supabase --> UC1
+Supabase --> UC2
+Supabase --> UC7
+UC6 ..> UC7 : <<include>>
+UC10 ..> UC11 : <<include>>
+UC15 ..> UC4 : <<extend>>
+UC13 ..> UC12 : <<extend>>
+@enduml
